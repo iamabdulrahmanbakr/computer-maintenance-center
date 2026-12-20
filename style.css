@@ -1,0 +1,581 @@
+/* ============================================================
+   Computer Maintenance Center - style.css
+   The page uses one container width, a simple colour set and
+   a few grids that change at 900px and 600px.
+   ============================================================ */
+
+/* ---------- 1. Colours and basic settings ---------- */
+:root {
+  --navy: #14243d;
+  --navy-soft: #1d3355;
+  --blue: #2b6cb0;
+  --blue-dark: #1f5288;
+  --text: #1d2633;
+  --text-soft: #55637a;
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --line: #dde3ec;
+  --green: #1e7d4f;
+  --green-bg: #e6f6ed;
+  --red: #b3261e;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  line-height: 1.25;
+  margin: 0 0 12px;
+}
+
+h1 { font-size: 2.1rem; }
+h2 { font-size: 1.55rem; }
+h3 { font-size: 1.05rem; }
+
+p { margin: 0 0 12px; }
+
+/* The container keeps the content in the middle of the screen */
+.container {
+  width: 100%;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- 2. Header and navigation ---------- */
+.site-header {
+  background: var(--navy);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+.logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--blue);
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.nav a {
+  color: #cfdaea;
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.nav a:hover,
+.nav a:focus {
+  background: var(--navy-soft);
+  color: #fff;
+}
+
+/* ---------- 3. Hero ---------- */
+.hero {
+  background: linear-gradient(160deg, #1b3559, #24466f 55%, #2b6cb0);
+  color: #fff;
+  padding: 56px 0 60px;
+}
+
+.hero-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #a9c6e8;
+  margin-bottom: 10px;
+}
+
+.hero h1 {
+  font-size: 2.15rem;
+  max-width: 640px;
+}
+
+.hero-text {
+  max-width: 600px;
+  color: #dfe8f4;
+}
+
+/* ---------- 4. Buttons ---------- */
+.btn {
+  display: inline-block;
+  background: #fff;
+  color: var(--navy);
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 22px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover,
+.btn:focus {
+  background: #e8eef7;
+}
+
+/* ---------- 5. Sections ---------- */
+.section {
+  padding: 52px 0;
+}
+
+.section-alt {
+  background: #fff;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.section-intro {
+  color: var(--text-soft);
+  max-width: 620px;
+  margin-bottom: 26px;
+}
+
+/* ---------- 6. Cards (problems and services) ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+
+.card h3 {
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.card p {
+  color: var(--text-soft);
+  font-size: 0.94rem;
+  margin: 0;
+}
+
+/* The small illustration at the top of each card.
+   It is an SVG drawn inside the HTML page, so the site needs no
+   image files and still works with no internet connection. */
+.card-icon {
+  display: block;
+  width: 46px;
+  height: 46px;
+  padding: 10px;            /* space between the lines and the light square */
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: #dfeafa;      /* light blue square behind the icon */
+  color: var(--blue);       /* currentColor in the SVG takes this colour */
+}
+
+/* Inside the white section the cards need a light background */
+.section-alt .card {
+  background: var(--bg);
+}
+
+/* ---------- 7. Price table ---------- */
+.table-wrap {
+  overflow-x: auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 480px;
+  font-size: 0.94rem;
+}
+
+.price-table th,
+.price-table td {
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.price-table th {
+  background: #eef2f8;
+  color: var(--navy);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.price-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.price-table td:last-child {
+  font-weight: 600;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+.price-note {
+  color: var(--text-soft);
+  font-size: 0.88rem;
+  margin-top: 12px;
+}
+
+/* ---------- 8. Request form ---------- */
+.request-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: #fbfcfe;
+  border: 1px solid #c9d3e0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  width: 100%;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  background: #fff;
+}
+
+/* A field with a wrong value gets a red border */
+.field.invalid input,
+.field.invalid select,
+.field.invalid textarea {
+  border-color: var(--red);
+  background: #fff6f5;
+}
+
+/* Error text under the field, hidden until there is a message */
+.error {
+  color: var(--red);
+  font-size: 0.82rem;
+  min-height: 0;
+  margin-top: 4px;
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+}
+
+.form-actions .btn {
+  background: var(--blue);
+  color: #fff;
+}
+
+.form-actions .btn:hover,
+.form-actions .btn:focus {
+  background: var(--blue-dark);
+}
+
+.form-message {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.form-message.success {
+  background: var(--green-bg);
+  color: var(--green);
+  border: 1px solid #b7e2c9;
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.form-message.error {
+  background: #fdecea;
+  color: var(--red);
+  border: 1px solid #f3c3bf;
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+/* ---------- 9. Saved requests list ---------- */
+.saved-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.count {
+  background: #e6edf7;
+  color: var(--navy);
+  border-radius: 20px;
+  font-size: 0.8rem;
+  padding: 4px 12px;
+}
+
+.request-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.request-item {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--blue);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.request-item h4 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.request-item p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+.request-meta {
+  font-size: 0.8rem;
+  color: #7b8798;
+  margin-top: 6px;
+}
+
+.delete-btn {
+  background: #fff;
+  border: 1px solid #e0b4b0;
+  color: var(--red);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.delete-btn:hover,
+.delete-btn:focus {
+  background: #fdecea;
+}
+
+.empty {
+  color: var(--text-soft);
+  font-size: 0.92rem;
+  background: var(--card);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  text-align: center;
+}
+
+/* ---------- 10. Footer ---------- */
+.site-footer {
+  background: var(--navy);
+  color: #b9c7da;
+  font-size: 0.85rem;
+  padding: 24px 0;
+}
+
+.footer-inner p {
+  margin: 0 0 4px;
+}
+
+.footer-inner p:last-child {
+  margin-bottom: 0;
+}
+
+/* ============================================================
+   11. Responsive rules
+   ============================================================ */
+
+/* Tablets and small laptops */
+@media (max-width: 900px) {
+  .hero h1 { font-size: 1.8rem; }
+  .section { padding: 42px 0; }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .nav a {
+    padding: 6px 8px;
+    font-size: 0.85rem;
+  }
+
+  .hero {
+    padding: 40px 0 44px;
+  }
+
+  .hero h1 { font-size: 1.5rem; }
+
+  .section { padding: 34px 0; }
+
+  h2 { font-size: 1.3rem; }
+
+  /* The form becomes one column */
+  .request-form {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  .field-wide,
+  .form-actions,
+  .form-message {
+    grid-column: 1;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* The price table becomes a list of small cards,
+     so the price is visible without scrolling sideways */
+  .table-wrap {
+    background: transparent;
+    border: 0;
+    overflow: visible;
+  }
+
+  .price-table {
+    min-width: 0;
+  }
+
+  .price-table thead {
+    display: none;
+  }
+
+  .price-table tbody,
+  .price-table tr,
+  .price-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .price-table tr {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 10px;
+  }
+
+  .price-table td {
+    border: 0;
+    padding: 2px 0;
+  }
+
+  .price-table td:last-child {
+    white-space: normal;
+  }
+
+  /* Show the column name before the value: "Time: 1 hour" */
+  .price-table td[data-label]::before {
+    content: attr(data-label) ": ";
+    color: var(--text-soft);
+    font-weight: 400;
+    font-size: 0.85rem;
+  }
+
+  .request-item {
+    flex-direction: column;
+  }
+
+  .delete-btn {
+    align-self: flex-start;
+  }
+}
