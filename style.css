@@ -464,11 +464,7 @@ p { margin: 0 0 12px; }
 }
 
 .footer-inner p {
-  margin: 0 0 4px;
-}
-
-.footer-inner p:last-child {
-  margin-bottom: 0;
+  margin: 0;
 }
 
 /* ============================================================
