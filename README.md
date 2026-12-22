@@ -13,6 +13,9 @@ A simple website for a computer repair shop, built as a **Network Programming** 
 
 Open `index.html` in any browser. No server needed.
 
+There is no server and the form is a demo for the course: each request is saved
+in the browser's `localStorage` only and is not sent to anyone.
+
 ## Files
 
 | File | What it does |

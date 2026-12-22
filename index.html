@@ -37,10 +37,11 @@
         <h1>We fix computers, laptops and small office networks.</h1>
         <p class="hero-text">
           A small technical center for diagnosis, repair, cleaning and regular
-          maintenance. Describe your problem in the request form below and the
-          team will contact you with the next step.
+          maintenance. This page is a Network Programming course project, so the
+          request form is only a demo: it saves your request in your own browser
+          and does not send it to anyone.
         </p>
-        <a class="btn" href="#request">Send a maintenance request</a>
+        <a class="btn" href="#request">Go to the request form</a>
       </div>
     </section>
 
@@ -52,7 +53,7 @@
         <h2>Common computer problems</h2>
         <p class="section-intro">
           These are the problems we see most often. If yours is not on the list,
-          write it in the request form and we will still check it.
+          choose Other in the request form and describe it there.
         </p>
 
         <!-- Each card starts with a small inline SVG icon (no image files, works offline) -->
@@ -292,8 +293,8 @@
       <div class="container">
         <h2>Maintenance request</h2>
         <p class="section-intro">
-          Fill the form and the request is saved in this browser so you can see
-          it in the list below.
+          Fill the form and the request is saved in this browser only, so you
+          can see it in the list below. Nothing is sent to anyone.
         </p>
 
         <!-- novalidate: we check the fields ourselves in script.js -->
@@ -351,7 +352,7 @@
           </div>
 
           <div class="form-actions">
-            <button type="submit" class="btn">Send request</button>
+            <button type="submit" class="btn">Save request</button>
           </div>
 
           <!-- Message shown after a successful submit or a failed check -->
@@ -370,12 +371,12 @@
           <span class="count" id="request-count">0 requests</span>
         </div>
         <p class="section-intro">
-          Every request you send is stored in this browser, so the list is still
+          Every request you save is stored in this browser, so the list is still
           here after a page reload.
         </p>
 
         <ul class="request-list" id="request-list"></ul>
-        <p class="empty" id="empty-state">No requests yet. Send one from the form above.</p>
+        <p class="empty" id="empty-state">No requests yet. Fill the form above to add one.</p>
       </div>
     </section>
 

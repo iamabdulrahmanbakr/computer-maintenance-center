@@ -130,7 +130,7 @@ function validateForm() {
     showError("description", "Please describe the problem.");
     valid = false;
   } else if (description.length < 10) {
-    showError("description", "Add a few more words so we can help you.");
+    showError("description", "Add a few more words about the problem.");
     valid = false;
   }
 
@@ -228,8 +228,8 @@ form.addEventListener("submit", function (event) {
 
   message.className = "form-message success";
   message.textContent =
-    "Thank you " + request.name + ". Your request is saved and the team will contact you on " +
-    request.phone + ".";
+    "Thank you " + request.name + ". Your request is saved in this browser only, " +
+    "and it is not sent to anyone.";
 
   /* Bring the saved list into view so the new request is easy to see. */
   document.getElementById("saved").scrollIntoView({ behavior: "smooth" });
